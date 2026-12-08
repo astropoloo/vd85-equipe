@@ -447,7 +447,7 @@ const TYPES=['Estimation','Débarras','Déchetterie','Revente','Autre'];
 /* couleurs des rendez-vous : palette Google pour Max, palette iPhone pour Coco */
 const GC={'Estimation':'#F4511E','Débarras':'#039BE5','Déchetterie':'#616161','Revente':'#0B8043','Autre':'#7986CB'};
 const IC={'Estimation':'#FF9500','Débarras':'#007AFF','Déchetterie':'#8E8E93','Revente':'#34C759','Autre':'#AF52DE'};
-const evCol=e=>(ME=='max'?GC:IC)[e.type]||'#8E8E93';
+const evCol=e=>IC[e.type]||'#8E8E93';
 const QD={1:['Faire maintenant','Urgent et important','var(--r)'],2:['Planifier','Important, pas urgent','var(--a)'],3:['Vite fait / déléguer','Urgent, pas important','var(--s)'],4:['Plus tard','Ni l\'un ni l\'autre','#98A2B3']};
 const KN={clients:'Client',events:'Rendez-vous',tasks:'Tâche',notes:'Note'};
 const KN2={clients:'la fiche',events:'le rendez-vous',tasks:'la tâche',notes:'la note'};
@@ -583,7 +583,7 @@ function home(){
 }
 
 /* ---------- agenda : Google pour Max, iPhone pour Coco ---------- */
-function agenda(id){if(id)selDay=id;return ME=='max'?gAgenda():iAgenda()}
+function agenda(id){if(id)selDay=id;return iAgenda()}
 
 const H0=7,H1=21,HP=48; // heures affichées et hauteur d'une heure (px)
 function gAgenda(){
